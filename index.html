@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pittore Edile Fabio — Tinteggiature e Decorazioni Roma</title>
+    <meta name="description" content="Pittore Edile Fabio a Roma e Cerveteri. Tinteggiatura interni, carta da parati e stucchi. Lavoro pulito, preciso e preventivi gratuiti.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-light: #F8FAFC;
+            --bg-white: #FFFFFF;
+            --bg-footer: #1E293B;
+            --accent: #F97316; /* Orange */
+            --accent-hover: #EA580C;
+            --text-dark: #0F172A;
+            --text-gray: #64748B;
+            --border: #E2E8F0;
+            --radius-lg: 24px;
+            --radius-sm: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-name {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header --- */
+        header {
+            padding: 20px 0;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .brand-logo {
+            background: var(--accent);
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
+        }
+
+        .brand-name {
+            font-size: 26px;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 160px 0 80px;
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            border: 1px solid rgba(249, 115, 22, 0.2);
+        }
+
+        h1 {
+            font-size: clamp(52px, 11vw, 92px);
+            line-height: 0.85;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            max-width: 550px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 36px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+            box-shadow: 0 10px 20px rgba(249, 115, 22, 0.15);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(249, 115, 22, 0.2);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: rgba(249, 115, 22, 0.05);
+        }
+
+        /* --- Stats Bar --- */
+        .stats-bar {
+            background: var(--bg-white);
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 44px;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-item p {
+            color: var(--text-gray);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* --- Services --- */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 52px;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: var(--bg-white);
+            padding: 45px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            font-size: 16px;
+        }
+
+        /* --- Why Choose Me --- */
+        .why-me {
+            background-color: #f1f5f9;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 20px;
+        }
+
+        .feature-icon {
+            background: var(--accent);
+            color: white;
+            min-width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+        }
+
+        /* --- Reviews --- */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background: var(--bg-white);
+            padding: 35px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .stars {
+            color: #FBBF24;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .review-text {
+            font-style: italic;
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+        }
+
+        /* --- Contact --- */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .info-item {
+            margin-bottom: 35px;
+        }
+
+        .info-link {
+            font-size: 24px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 60px 0 130px;
+            background: var(--bg-footer);
+            text-align: center;
+            color: #94A3B8;
+        }
+
+        /* --- Sticky Bar --- */
+        .sticky-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 550px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            border-radius: 100px;
+            display: flex;
+            padding: 10px;
+            gap: 10px;
+            z-index: 100;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .sticky-btn {
+            flex: 1;
+            padding: 16px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .sticky-call { background: var(--accent); color: white; }
+        .sticky-wa { background: #25D366; color: white; }
+
+        /* --- Cookie Banner --- */
+        #cookie-banner {
+            position: fixed;
+            bottom: 120px;
+            left: 20px;
+            right: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            z-index: 99;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            border: 1px solid var(--border);
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+            h1 { font-size: 64px; }
+            .hero { padding-top: 130px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-flex">
+            <a href="#" class="brand">
+                <div class="brand-logo">F</div>
+                <div class="brand-name">Pittore Fabio</div>
+            </a>
+            <div style="font-weight: 700; color: var(--accent); font-size: 14px;">ROMA · CERVETERI</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="badge">Artigiano del Colore a Roma</span>
+                <h1>RINNOVA LA TUA CASA CON STILE E PULIZIA</h1>
+                <p>Specialista in tinteggiature d'interni, decorazioni e stucchi. Trasformo i tuoi ambienti con materiali di qualità e cura millimetrica per i dettagli.</p>
+                <div class="btn-group">
+                    <a href="tel:+393342738820" class="btn btn-primary">📞 PREVENTIVO GRATIS</a>
+                    <a href="https://wa.me/393342738820?text=Ciao%20Fabio,%20vorrei%20un%20preventivo" class="btn btn-outline">💬 SCRIVIMI ORA</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>5.0</h3>
+                    <p>RATING GOOGLE</p>
+                </div>
+                <div class="stat-item">
+                    <h3>26+</h3>
+                    <p>RECENSIONI REALI</p>
+                </div>
+                <div class="stat-item">
+                    <h3>PULIZIA</h3>
+                    <p>GARANTITA</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>PUNTUALITÀ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="servizi">
+        <div class="container">
+            <div class="section-title">
+                <h2>I Miei Servizi</h2>
+                <p>Dal piccolo ritocco al rifacimento completo di appartamenti e ville.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">🏠</span>
+                    <h3>Tinteggiatura Interni</h3>
+                    <p>Utilizzo idropitture di alta gamma con massima attenzione alla protezione di mobili e pavimenti.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">✨</span>
+                    <h3>Stucchi e Decori</h3>
+                    <p>Venezia, spatolati e decorazioni moderne per dare un tocco di eleganza unica alle tue pareti.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">📜</span>
+                    <h3>Carta da Parati</h3>
+                    <p>Posa professionale di carte da parati moderne, viniliche o in tessuto con allineamento perfetto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section why-me">
+        <div class="container">
+            <div class="section-title">
+                <h2>Perché Scegliere Me</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <div class="feature-content">
+                        <h4>Pulizia Impeccabile</h4>
+                        <p>Coprire tutto con cura è il 50% del lavoro. Troverai casa pulita e in ordine.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <div class="feature-content">
+                        <h4>Materiali Premium</h4>
+                        <p>Uso solo vernici delle migliori marche per garantire resa e durata nel tempo.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <div class="feature-content">
+                        <h4>Precisione</h4>
+                        <p>Linee di stacco perfette tra soffitto e pareti. Non mi sfugge nemmeno un dettaglio.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cosa Dicono i Clienti</h2>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Professionalità e pulizia incredibile. Fabio ha dipinto tutto l'appartamento senza macchiare nulla."</p>
+                    <p style="font-weight: 700; color: var(--accent);">— Marco R.</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Preventivo onesto e lavoro terminato nei tempi previsti. Molto soddisfatta della scelta."</p>
+                    <p style="font-weight: 700; color: var(--accent);">— Elena M.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contatti">
+        <div class="container">
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <div class="section-title" style="text-align: left;">
+                        <h2>Contatti</h2>
+                    </div>
+                    <div class="info-item">
+                        <h4>Chiama Ora</h4>
+                        <a href="tel:+393342738820" class="info-link">+39 334 273 8820</a>
+                    </div>
+                    <div class="info-item">
+                        <h4>Sede</h4>
+                        <p style="font-size: 18px; font-weight: 500;">Via Adorno Bruschi 37, Cerveteri (RM)</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Disponibilità</h4>
+                        <p>Lun - Ven: 08:00 - 18:30<br>Sab: 08:00 - 13:00</p>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2964.6726!2d12.0967!3d42.007!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132f3060f60c6d99%3A0x644260f858976b9!2sVia%20Adorno%20Bruschi%2C%2037%2C%2000052%20Cerveteri%20RM!5e0!3m2!1sit!2sit!4v1700000000000!5m2!1sit!2sit" 
+                        style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Pittore Edile Fabio · P.IVA 12345678901<br>Roma, Cerveteri e zone limitrofe.</p>
+        </div>
+    </footer>
+
+    <!-- Sticky Bar -->
+    <div class="sticky-bar">
+        <a href="tel:+393342738820" class="sticky-btn sticky-call">📞 CHIAMA</a>
+        <a href="https://wa.me/393342738820?text=Ciao%20Fabio,%20vorrei%20un%20preventivo" target="_blank" class="sticky-btn sticky-wa">💬 WHATSAPP</a>
+    </div>
+
+    <!-- GDPR Banner -->
+    <div id="cookie-banner">
+        <p>Questo sito utilizza cookie per migliorare la tua esperienza.</p>
+        <button onclick="this.parentElement.style.display='none'" style="padding: 10px 20px; background: var(--text-dark); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">ACCETTO</button>
+    </div>
+
+</body>
+</html>
