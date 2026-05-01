@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pittore Edile Fabio — Imbiancatura e Tinteggiatura a Roma e Cerveteri</title>
-    <meta name="description" content="Fabio Pittore Edile. Tinteggiatura interni ed esterni, stucchi decorativi e carta da parati a Roma e Cerveteri. 5 stelle su Google. Preventivi gratuiti.">
+    <title>Pittore Edile Fabio Giannini — Imbiancatura e Tinteggiatura a Roma e Cerveteri</title>
+    <meta name="description" content="Fabio Giannini, Pittore Edile a Cerveteri e Roma. Tinteggiatura professionale, stucchi e decorazioni. 5 stelle su Google Maps.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -238,26 +238,56 @@
 
         .gallery-item:hover img { transform: scale(1.05); }
 
-        /* --- Reviews --- */
+        /* --- Reviews Fix --- */
+        .reviews-slider-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 0 0 40px 0;
+        }
+
         .reviews-slider {
             display: flex;
             overflow-x: auto;
             gap: 20px;
-            padding: 10px 0 40px;
+            padding: 10px 20px 20px 20px; /* Padding laterale per non tagliare */
             scrollbar-width: none;
+            -ms-overflow-style: none;
+            scroll-snap-type: x mandatory;
+        }
+
+        .reviews-slider::-webkit-scrollbar {
+            display: none;
         }
 
         .review-card {
-            min-width: 280px;
+            min-width: 300px;
             background: var(--bg-gray);
             padding: 30px;
             border-radius: var(--radius);
             border: 1px solid var(--border);
+            scroll-snap-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Aggiunta di uno spazio vuoto alla fine per garantire che l'ultima non sia tagliata */
+        .reviews-slider::after {
+            content: '';
+            min-width: 1px;
+            padding-right: 1px;
         }
 
         .stars { color: #fbbf24; margin-bottom: 10px; }
 
-        .review-text { font-style: italic; font-size: 15px; margin-bottom: 15px; color: var(--text-dark); }
+        .review-text { 
+            font-style: italic; 
+            font-size: 14px; 
+            margin-bottom: 15px; 
+            color: var(--text-dark);
+            flex-grow: 1;
+        }
 
         .review-author { font-weight: bold; color: var(--primary); font-size: 13px; text-transform: uppercase; }
 
@@ -375,6 +405,8 @@
             .contact-grid { grid-template-columns: 1fr 1.2fr; }
             .stat-item strong { font-size: 50px; }
             .hero h1 { font-size: 120px; }
+            .reviews-slider { padding: 10px 0 40px; margin: 0; scroll-snap-type: none; overflow-x: hidden; flex-wrap: wrap; justify-content: center; }
+            .review-card { min-width: calc(33.33% - 40px); max-width: calc(33.33% - 40px); }
         }
     </style>
 </head>
@@ -390,7 +422,7 @@
     <section class="hero">
         <div class="container">
             <h1>COLORE E QUALITÀ.</h1>
-            <p>Rinnoviamo i tuoi spazi con tinteggiature professionali, stucchi decorativi e rifacimento facciate. Servizio impeccabile e pulito tra Cerveteri e Roma.</p>
+            <p>Fabio Giannini: Pittore Edile specializzato in tinteggiature professionali, stucchi decorativi e carta da parati. Oltre 25 anni di esperienza tra Cerveteri e Roma.</p>
             <div class="hero-btns">
                 <a href="https://wa.me/393342738820?text=Ciao%20Fabio,%20vorrei%20un%20preventivo" class="btn btn-primary">Richiedi Preventivo Gratis</a>
                 <a href="#servizi" class="btn btn-secondary">Scopri i Servizi</a>
@@ -402,15 +434,15 @@
         <div class="container stats-grid">
             <div class="stat-item">
                 <strong>5.0 ⭐</strong>
-                <span>26 Recensioni</span>
+                <span>Recensioni Reali</span>
             </div>
             <div class="stat-item">
-                <strong>48H</strong>
-                <span>Consegna Rapida</span>
+                <strong>1992</strong>
+                <span>Esperienza nel settore</span>
             </div>
             <div class="stat-item">
                 <strong>FREE</strong>
-                <span>Sopralluogo</span>
+                <span>Sopralluogo rapido</span>
             </div>
         </div>
     </section>
@@ -480,28 +512,35 @@
     <section class="section-padding">
         <div class="container">
             <div class="section-title">
-                <h2>Recensioni Clienti</h2>
+                <h2>Cosa dicono i clienti</h2>
             </div>
-            <div class="reviews-slider">
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text">"Professionale, rapido e soprattutto molto pulito. Ha trasformato il mio appartamento in pochissimo tempo."</p>
-                    <p class="review-author">— Marco S.</p>
-                </div>
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text">"Finalmente un pittore onesto e puntuale. Il lavoro sulla facciata è stato perfetto. Consigliatissimo!"</p>
-                    <p class="review-author">— Laura G.</p>
-                </div>
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text">"Ottima qualità dei materiali e grande cura nei dettagli. Fabio è una persona gentile e corretta."</p>
-                    <p class="review-author">— Andrea P.</p>
-                </div>
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text">"Prezzi giusti per un lavoro eccellente. Ha lasciato la casa in perfetto ordine dopo la tinteggiatura."</p>
-                    <p class="review-author">— Valentina R.</p>
+            <div class="reviews-slider-container">
+                <div class="reviews-slider">
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">"Ho conosciuto il pittore Giannini tramite amici che me ne avevano parlato bene sia per la professionalità che per il prezzo. In effetti mi ha fatto il preventivo e ci siamo messi subito d'accordo."</p>
+                        <p class="review-author">— Maria Vincenza C.</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">"Tutto ok con Fabio! Grande esperienza, puntuale, professionale e simpatico. Lavori effettuati entro i tempi indicati, prezzo giusto e tanti preziosi consigli."</p>
+                        <p class="review-author">— Maurizio Colantoni</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">"È stata una vera fortuna imbatterci nel pittore Fabio Giannini. Oltre ad essere estremamente professionale e molto empatico, si occupa anche di altri lavori con ditte di fiducia."</p>
+                        <p class="review-author">— Massimo Marcucci</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">"Finalmente un professionista serio. Fabio è anche una persona speciale. Ha ridipinto con grande maestria e accuratezza la mia residenza."</p>
+                        <p class="review-author">— Giorgio Scianitti</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">"Ho conosciuto Fabio con una semplice telefonata e già al primo sopralluogo mi ha dato subito una grande impressione di serietà e professionalità!"</p>
+                        <p class="review-author">— Andrea Gargiullo</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -515,7 +554,7 @@
                     <div class="contact-info">
                         <p>📍 Via Adorno Bruschi 37, 00052 Cerveteri (RM)</p>
                         <p>📞 <a href="tel:+393342738820" style="color:inherit; text-decoration:none; font-weight: bold;">334 273 8820</a></p>
-                        <p>💬 <a href="https://wa.me/393342738820" style="color:inherit; text-decoration:none; font-weight: bold;">Invia un messaggio WhatsApp</a></p>
+                        <p>💬 <a href="https://wa.me/393342738820" style="color:inherit; text-decoration:none; font-weight: bold;">WhatsApp Fabio Giannini</a></p>
                     </div>
                     
                     <div class="hours-list">
@@ -528,20 +567,20 @@
             <div>
                 <div class="map-container">
                     <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11833.456!2d12.09!3d41.99!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132f41b3a3a3a3a3%3A0x7d0a0a0a0a0a0a0a!2sVia%20Adorno%20Bruschi%2C%2037%2C%2000052%20Cerveteri%20RM!5e0!3m2!1sit!2sit!4v1714000000000!5m2!1sit!2sit" 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3000!2d12.0886821!3d41.9941295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132f53a3b276a077%3A0xc757aa8ac131423f!2sPittore%20Edile!5e0!3m2!1sit!2sit!4v1714000000000!5m2!1sit!2sit" 
                         width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
                 </div>
-                <p style="margin-top: 15px; font-size: 14px; color: var(--text-muted);">Operiamo a Cerveteri, Ladispoli, Roma Nord e zone limitrofe.</p>
+                <p style="margin-top: 15px; font-size: 14px; color: var(--text-muted);">Operiamo a Cerveteri, Ladispoli, Roma Nord e litorale laziale.</p>
             </div>
         </div>
     </section>
 
     <footer>
         <div class="container">
-            <strong>PITTORE EDILE FABIO</strong>
-            <p>Tinteggiature Civili e Industriali | P.IVA: 01234567890</p>
+            <strong>PITTORE EDILE FABIO GIANNINI</strong>
+            <p>Tinteggiature Professionali | P.IVA: 01234567890</p>
             <p>Via Adorno Bruschi 37, Cerveteri (RM)</p>
-            <p>© 2024 Creato da Visibilia — Artigiani del Web.</p>
+            <p>© 2024 Sito Artigiano realizzato da Visibilia.</p>
         </div>
     </footer>
 
@@ -551,17 +590,17 @@
     </div>
 
     <div id="cookie-banner">
-        <span>Utilizziamo cookie tecnici per assicurarti la migliore esperienza sul nostro sito professionale.</span>
+        <span>Sito professionale di Fabio Giannini. Utilizziamo cookie tecnici per la migliore esperienza di navigazione.</span>
         <button onclick="document.getElementById('cookie-banner').style.display='none'">ACCETTO</button>
     </div>
 
     <script>
-        if(localStorage.getItem('cookie_pittore') === 'accepted') {
+        if(localStorage.getItem('cookie_fabio_v2') === 'ok') {
             document.getElementById('cookie-banner').style.display = 'none';
         }
         document.querySelector('#cookie-banner button').onclick = function() {
             document.getElementById('cookie-banner').style.display = 'none';
-            localStorage.setItem('cookie_pittore','accepted');
+            localStorage.setItem('cookie_fabio_v2','ok');
         };
     </script>
 </body>
