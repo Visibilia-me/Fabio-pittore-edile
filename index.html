@@ -242,7 +242,6 @@
         .reviews-slider-container {
             position: relative;
             width: 100%;
-            overflow: hidden;
             padding: 0 0 40px 0;
         }
 
@@ -250,10 +249,11 @@
             display: flex;
             overflow-x: auto;
             gap: 20px;
-            padding: 10px 20px 20px 20px; /* Padding laterale per non tagliare */
+            padding: 10px 0 30px 0;
             scrollbar-width: none;
             -ms-overflow-style: none;
             scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
         }
 
         .reviews-slider::-webkit-scrollbar {
@@ -261,22 +261,22 @@
         }
 
         .review-card {
-            min-width: 300px;
+            min-width: 290px;
+            max-width: 290px;
             background: var(--bg-gray);
             padding: 30px;
             border-radius: var(--radius);
             border: 1px solid var(--border);
-            scroll-snap-align: center;
+            scroll-snap-align: start;
             box-shadow: 0 4px 10px rgba(0,0,0,0.03);
             display: flex;
             flex-direction: column;
         }
 
-        /* Aggiunta di uno spazio vuoto alla fine per garantire che l'ultima non sia tagliata */
-        .reviews-slider::after {
-            content: '';
-            min-width: 1px;
-            padding-right: 1px;
+        /* Spaziatore finale per evitare il taglio dell'ultima scheda */
+        .slider-spacer {
+            min-width: 20px;
+            height: 10px;
         }
 
         .stars { color: #fbbf24; margin-bottom: 10px; }
@@ -405,8 +405,19 @@
             .contact-grid { grid-template-columns: 1fr 1.2fr; }
             .stat-item strong { font-size: 50px; }
             .hero h1 { font-size: 120px; }
-            .reviews-slider { padding: 10px 0 40px; margin: 0; scroll-snap-type: none; overflow-x: hidden; flex-wrap: wrap; justify-content: center; }
-            .review-card { min-width: calc(33.33% - 40px); max-width: calc(33.33% - 40px); }
+            .reviews-slider { 
+                padding: 10px 0 40px; 
+                margin: 0; 
+                scroll-snap-type: none; 
+                overflow-x: hidden; 
+                flex-wrap: wrap; 
+                justify-content: center; 
+            }
+            .review-card { 
+                min-width: calc(33.33% - 20px); 
+                max-width: calc(33.33% - 20px); 
+            }
+            .slider-spacer { display: none; }
         }
     </style>
 </head>
@@ -541,6 +552,8 @@
                         <p class="review-text">"Ho conosciuto Fabio con una semplice telefonata e già al primo sopralluogo mi ha dato subito una grande impressione di serietà e professionalità!"</p>
                         <p class="review-author">— Andrea Gargiullo</p>
                     </div>
+                    <!-- Spaziatore tecnico per evitare il taglio a destra su mobile -->
+                    <div class="slider-spacer"></div>
                 </div>
             </div>
         </div>
@@ -595,12 +608,12 @@
     </div>
 
     <script>
-        if(localStorage.getItem('cookie_fabio_v2') === 'ok') {
+        if(localStorage.getItem('cookie_fabio_v3') === 'ok') {
             document.getElementById('cookie-banner').style.display = 'none';
         }
         document.querySelector('#cookie-banner button').onclick = function() {
             document.getElementById('cookie-banner').style.display = 'none';
-            localStorage.setItem('cookie_fabio_v2','ok');
+            localStorage.setItem('cookie_fabio_v3','ok');
         };
     </script>
 </body>
